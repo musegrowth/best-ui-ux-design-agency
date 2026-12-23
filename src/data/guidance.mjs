@@ -46,14 +46,8 @@ export const homeFaqs = [
   { q: "How much does a UI/UX design agency cost?", a: "Hourly rates run from about $25 to more than $200 depending on region and seniority. A focused project with a mid-market studio often starts around $10,000; a full product engagement with research and a design system commonly runs $50,000 or more." },
   { q: "How many agencies should we talk to?", a: "Three is usually enough. Brief all three the same way, ask for the same deliverables, and compare their questions as much as their proposals." },
   { q: "How do we judge an agency with few public clients?", a: "Ask for work under NDA in a call, a reference you can phone, and a paid one- or two-week trial on a real problem. A trial tells you more than any portfolio." },
+  { q: "How are the agencies ranked?", a: "Each agency is scored on four equally weighted pillars: design taste, process, results and team depth. Every check behind those scores is published on our methodology page." },
   { q: "Can an agency pay to be listed here?", a: "No. Agencies cannot pay for a place or a position. Each entry is checked against the agency's own site and public profiles, and the trade-off we list is written by us, not by the agency." },
-];
-
-export const methodSteps = [
-  { title: "Check the agency's own site", text: "Every fact is taken from the agency's own website and public profiles such as Clutch, not from directory listings. Where an agency does not state something, we say so." },
-  { title: "Confirm the work is real", text: "We look for shipped products, named clients and case studies that show the process, not only finished visuals." },
-  { title: "Write the trade-off", text: "Every agency has something buyers should check. We write it in plain words so you can ask about it on the first call." },
-  { title: "Re-check every review cycle", text: "Agencies change: they merge, drop services or grow. The whole list is re-checked at each review date shown on the page." },
 ];
 
 export const guides = [

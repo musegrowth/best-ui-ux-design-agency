@@ -8,8 +8,11 @@ import { agencies, bySlug } from "./data/agencies.mjs";
 import { disciplines, disciplineBySlug } from "./data/disciplines.mjs";
 import {
   problems, soldAs, howToChoose, beforeYouSign, failureModes,
-  homeFaqs, methodSteps, guides,
+  homeFaqs, guides,
 } from "./data/guidance.mjs";
+import {
+  methodologyUpdated, POINTS_PER_PILLAR, pillars, process, specialisms, commitments, methodologyFaqs,
+} from "./data/methodology.mjs";
 
 export const esc = (s) =>
   String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
@@ -49,16 +52,10 @@ export const navSection = (key) =>
   ({ agency: "agencies", discipline: "disciplines", guide: "guides" })[key.split(":")[0]] ?? key;
 
 export function header(ctx, current) {
-  const disc = disciplines
-    .map((d) => `<li><a href="${ctx.href(`discipline:${d.slug}`)}">${esc(d.name)}</a></li>`)
-    .join("");
   const section = navSection(current);
   const items = nav
     .map((n) => {
       const on = section === n.route ? ` aria-current="page"` : "";
-      if (n.route === "disciplines") {
-        return `<li class="has-menu"><details><summary data-nav="disciplines"${on}>Disciplines</summary><ul class="menu">${disc}<li><a href="${ctx.href("disciplines")}">All disciplines</a></li></ul></details></li>`;
-      }
       const cls = n.route === "contact" ? ` class="nav-cta"` : "";
       return `<li><a${cls} href="${ctx.href(n.route)}" data-nav="${n.route}"${on}>${esc(n.label)}</a></li>`;
     })
@@ -86,7 +83,7 @@ export function footer(ctx) {
     </div>
     ${col("Directory", [["agencies", "All agencies"], ...disciplines.map((d) => [`discipline:${d.slug}`, d.name])])}
     ${col("Read", [["guides", "Guides"], ...guides.map((g) => [`guide:${g.slug}`, g.title.replace(/ in \d{4}\?$/, "?")])])}
-    ${col("About", [["method", "How we review"], ["contact", "Contact and corrections"]])}
+    ${col("About", [["method", "Our methodology"], ["contact", "Contact and corrections"]])}
   </div>
   <div class="wrap foot-base"><p>Email <a href="mailto:${esc(site.email)}">${esc(site.email)}</a></p><p>© ${site.year - 1}–${site.year} ${esc(site.name)}</p></div>
 </footer>`;
@@ -198,7 +195,7 @@ function homePage(ctx) {
     <div class="hero-copy">
       ${selected(`The ${total} best UI/UX design agencies for ${site.year}`, `Reviewed ${site.reviewed}`)}
       <p class="lede">A short, checked list of the studios worth calling for product UI/UX, websites, mobile apps, design systems and branding. Each one comes with the facts you need to compare them, and the one thing we'd ask about before signing.</p>
-      <div class="actions"><a class="btn" href="#list-h">See the ranking</a><a class="btn ghost" href="${ctx.href("method")}">How we review</a></div>
+      <div class="actions"><a class="btn" href="#list-h">See the ranking</a><a class="btn ghost" href="${ctx.href("method")}">Our methodology</a></div>
       <p class="method-note">Every fact is checked against the agency's own site and public profiles. Where an agency doesn't publish something, we say so. No agency pays for its place.</p>
     </div>
     <nav class="layers" aria-label="Jump to an agency">
@@ -219,7 +216,7 @@ function homePage(ctx) {
 <section class="canvas" aria-labelledby="list-h">
   <div class="wrap">
     <h2 id="list-h">The ${total} agencies</h2>
-    <p class="sub">Ranked on the strength and relevance of their shipped work, how clearly they sell it, and how much they publish about themselves.</p>
+    <p class="sub">Ranked on four equally weighted pillars: design taste, process, results and team depth.</p>
     <div class="entries">${agencies.map((a, i) => entry(ctx, a, i + 1, total)).join("")}</div>
   </div>
 </section>
@@ -435,21 +432,72 @@ function guidePage(ctx, g) {
 }
 
 function methodPage(ctx) {
+  const pillarCards = pillars
+    .map((p) => `<article class="pillar">
+    <header><h3>${esc(p.name)}</h3><span class="pts">${POINTS_PER_PILLAR} points</span></header>
+    <p class="pq">${esc(p.question)}</p>
+    <p class="ps">${esc(p.summary)}</p>
+    <h4>What we check</h4>
+    <ul class="checks">${p.checks.map((c) => `<li>${esc(c)}</li>`).join("")}</ul>
+    <h4>Where we look</h4>
+    <ul class="tags">${p.evidence.map((e) => `<li>${esc(e)}</li>`).join("")}</ul>
+    <h4>What doesn't count</h4>
+    <ul class="nope">${p.excluded.map((e) => `<li>${esc(e)}</li>`).join("")}</ul>
+  </article>`)
+    .join("");
+  const weights = pillars
+    .map((p) => `<div class="w-row"><span>${esc(p.name)}</span><span class="w-bar"><i style="width:${POINTS_PER_PILLAR}%"></i></span><b>${POINTS_PER_PILLAR}</b></div>`)
+    .join("");
+  const spec = disciplines
+    .map((d) => `<li><a href="${ctx.href(`discipline:${d.slug}`)}"><h3>${esc(d.name)}</h3><p>${esc(specialisms[d.slug] || "")}</p></a></li>`)
+    .join("");
   const main = `
-<section class="hero small"><div class="wrap narrow">
-  ${selected("How we review agencies", `Last full review ${site.reviewed}`)}
-  <p class="lede">This directory is short on purpose. An agency is listed only when we can confirm its work and describe its trade-offs honestly.</p>
+<section class="hero small"><div class="wrap">
+  ${selected("Our methodology", `Updated ${methodologyUpdated}`)}
+  <p class="lede">Every agency is scored on four equally weighted pillars: design taste, process, results and team depth. Each score comes from checks anyone can repeat, and no agency can pay to change its place.</p>
 </div></section>
-<section class="band"><div class="wrap narrow article">
-  <ol class="steps">${methodSteps.map((s) => `<li><h2>${esc(s.title)}</h2><p>${esc(s.text)}</p></li>`).join("")}</ol>
-  <h2>What decides the order</h2>
-  <p>Agencies are ranked on the strength and relevance of their shipped work, the evidence behind it (named clients, case studies and independent reviews), and how openly they publish their model, team and pricing. Within each discipline page, the same order is kept.</p>
-  <h2>What we leave out</h2>
-  <p>We exclude agencies that no longer offer design, that show no shipped work, or whose public facts we can't confirm. We don't accept payment for listings, positions or reviews.</p>
-  <h2>Spotted something out of date?</h2>
-  <p>Agencies change quickly. If a fact here is wrong, <a href="${ctx.href("contact")}">tell us</a> with a link to the source and we'll correct it.</p>
-</div></section>`;
-  return { title: `How we review UI/UX design agencies | ${site.name}`, description: "How the Best UI/UX Design Agency directory checks, ranks and re-reviews every agency it lists.", main };
+
+<section class="band" aria-labelledby="w-h"><div class="wrap two">
+  <div>
+    <h2 id="w-h">Four pillars, equal weight</h2>
+    <p class="sub">Each pillar is scored out of 10 and carries ${POINTS_PER_PILLAR} of 100 points, so the total is simply the average of the four scores.</p>
+  </div>
+  <div class="weights">${weights}<p class="w-total"><span>Total</span><b>100</b></p></div>
+</div></section>
+
+<section class="canvas" aria-labelledby="p-h"><div class="wrap">
+  <h2 id="p-h">What each pillar measures</h2>
+  <p class="sub">The question each pillar answers, the checks behind its score, the sources we use and the evidence we ignore.</p>
+  <div class="pillars">${pillarCards}</div>
+</div></section>
+
+<section class="band" aria-labelledby="s-h"><div class="wrap two">
+  <div>
+    <h2 id="s-h">From first look to published ranking</h2>
+    <p class="sub">The same four steps for every agency, whether it applied or our editors found it.</p>
+  </div>
+  <ol class="steps">${process.map((s) => `<li><h2>${esc(s.title)}</h2><p>${esc(s.text)}</p></li>`).join("")}</ol>
+</div></section>
+
+<section class="band tint" aria-labelledby="d-h"><div class="wrap">
+  <h2 id="d-h">What each discipline adds</h2>
+  <p class="sub">The four pillars and their weights never change. Within each discipline, we look harder at the evidence that matters most for that kind of work.</p>
+  <ul class="disc-list">${spec}</ul>
+</div></section>
+
+<section class="band" aria-labelledby="c-h"><div class="wrap">
+  <h2 id="c-h">Our commitments</h2>
+  <div class="choose commit">${commitments.map((c) => `<div><h3>${esc(c.title)}</h3><p>${esc(c.text)}</p></div>`).join("")}</div>
+  <p class="sub corr">Spotted something out of date? <a href="${ctx.href("contact")}">Send us the evidence</a> and we'll correct it within 48 hours of verifying it.</p>
+</div></section>
+
+${faqBlock(methodologyFaqs, "Questions about our methodology")}`;
+  return {
+    title: `Our methodology: how we rank UI/UX design agencies | ${site.name}`,
+    description: "How we research, verify and score UI/UX design agencies on four equally weighted pillars: design taste, process, results and team depth.",
+    main,
+    jsonld: [faqLd(methodologyFaqs)],
+  };
 }
 
 function contactPage(ctx) {

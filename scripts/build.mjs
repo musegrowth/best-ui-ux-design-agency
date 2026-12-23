@@ -29,7 +29,7 @@ function pathOf(key) {
     case "discipline": return `/${slug}/`;
     case "guides": return "/guides/";
     case "guide": return `/guides/${slug}/`;
-    case "method": return "/how-we-review/";
+    case "method": return "/methodology/";
     case "contact": return "/contact/";
     default: throw new Error(`Unknown route ${key}`);
   }
@@ -38,7 +38,7 @@ function pathOf(key) {
 // Route key -> hash in the single-file preview.
 function hashOf(key) {
   const [kind, slug] = key.split(":");
-  return { home: "home", agency: `agency-${slug}`, discipline: slug, guide: `guide-${slug}`, method: "how-we-review" }[kind] ?? kind;
+  return { home: "home", agency: `agency-${slug}`, discipline: slug, guide: `guide-${slug}`, method: "methodology" }[kind] ?? kind;
 }
 
 const abs = (key) => site.url + pathOf(key);

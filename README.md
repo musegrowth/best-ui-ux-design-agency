@@ -24,7 +24,7 @@ Needs Node 18 or later. Nothing to install.
 | `/disciplines/` | The five disciplines |
 | `/product-design/`, `/website-design/`, `/mobile-app-design/`, `/design-systems/`, `/branding/` | Ranking for one discipline |
 | `/guides/`, `/guides/<slug>/` | Buyer guides |
-| `/how-we-review/` | Review method |
+| `/methodology/` | Our methodology: the four pillars, how agencies are scored and checked |
 | `/contact/` | Contact and corrections |
 
 The build also writes `sitemap.xml`, `robots.txt` and `404.html`.
@@ -35,7 +35,8 @@ The build also writes `sitemap.xml`, `robots.txt` and `404.html`.
 | --- | --- |
 | Agencies, ranking order, facts and trade-offs | `src/data/agencies.mjs` (array order is the rank) |
 | Disciplines, "Ask to see these" lists and discipline FAQs | `src/data/disciplines.mjs` |
-| Home page guidance, home FAQs, review method and guides | `src/data/guidance.mjs` |
+| Home page guidance, home FAQs and guides | `src/data/guidance.mjs` |
+| Methodology: pillars, checks, process, commitments and FAQs | `src/data/methodology.mjs` |
 | Site name, domain, email, review date and menu | `src/data/site.mjs` |
 | Page layouts | `src/templates.mjs` |
 | Colours, type and layout | `src/styles.css` |

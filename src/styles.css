@@ -320,3 +320,29 @@ td:first-child a { font-weight: 700; text-decoration: none; }
 
 .skip { position: absolute; left: 12px; top: -60px; z-index: 50; padding: 10px 16px; background: var(--flame); color: var(--black); border-radius: 8px; }
 .skip:focus { top: 12px; }
+
+/* ---------- methodology ---------- */
+.weights { display: grid; gap: 14px; align-content: start; }
+.w-row { display: grid; grid-template-columns: 9em minmax(0, 1fr) 2.5em; align-items: center; gap: 16px; font-weight: 600; font-size: 1.1rem; }
+.w-bar { height: 14px; border-radius: 999px; background: var(--surface); overflow: hidden; }
+.w-bar i { display: block; height: 100%; border-radius: 999px; background: var(--flame); }
+.w-row b, .w-total b { text-align: right; font-variant-numeric: tabular-nums; }
+.w-total { display: grid; grid-template-columns: minmax(0, 1fr) auto; padding-top: 14px; border-top: 2px solid var(--black); font-weight: 700; font-size: 1.1rem; }
+@media (max-width: 520px) { .w-row { grid-template-columns: 7em minmax(0, 1fr) 2em; font-size: 1rem; } }
+.pillars { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+@media (max-width: 900px) { .pillars { grid-template-columns: minmax(0, 1fr); } }
+.pillar { background: var(--white); border: 1px solid var(--stroke); border-radius: 24px; padding: clamp(24px, 3vw, 36px); }
+.pillar header { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 14px; }
+.pillar h3 { font-size: clamp(1.5rem, 1.2rem + 0.8vw, 2rem); letter-spacing: -0.04em; }
+.pts { flex: none; padding: 5px 12px; border-radius: 999px; background: var(--black); color: var(--white); font-weight: 600; font-size: 0.88rem; }
+.pq { font-weight: 600; font-size: 1.1rem; line-height: 1.4; letter-spacing: -0.015em; }
+.ps { color: var(--caption); margin-top: 8px; }
+.pillar h4 { margin: 26px 0 10px; font-size: 0.95rem; font-weight: 600; color: var(--caption); }
+.checks, .nope { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.checks li, .nope li { position: relative; padding-left: 28px; }
+.checks li::before { content: ""; position: absolute; left: 0; top: 0.2em; width: 18px; height: 18px; border-radius: 50%; background: var(--mint); }
+.checks li::after { content: ""; position: absolute; left: 6px; top: calc(0.2em + 4px); width: 5px; height: 8px; border: solid var(--black); border-width: 0 2px 2px 0; transform: rotate(45deg); }
+.nope li { color: var(--caption); }
+.nope li::before { content: ""; position: absolute; left: 4px; top: 0.65em; width: 11px; height: 2px; background: var(--flame); }
+.commit { margin-top: 40px; }
+.corr { margin-top: 32px; margin-bottom: 0; }

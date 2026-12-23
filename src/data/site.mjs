@@ -14,8 +14,7 @@ export const site = {
 // Main menu. Keys are route keys understood by the templates' href().
 export const nav = [
   { label: "All agencies", route: "agencies" },
-  { label: "Disciplines", route: "disciplines" },
   { label: "Guides", route: "guides" },
-  { label: "How we review", route: "method" },
+  { label: "Our methodology", route: "method" },
   { label: "Contact", route: "contact" },
 ];
