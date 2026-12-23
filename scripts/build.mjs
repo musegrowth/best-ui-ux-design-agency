@@ -16,7 +16,7 @@ const dist = join(root, "dist");
 const preview = join(root, "preview");
 
 const FONTS =
-  "https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;600;700&family=Instrument+Sans:wght@400;500;600&display=swap";
+  "https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&display=swap";
 
 // Route key -> URL path on the real site.
 function pathOf(key) {
@@ -42,7 +42,7 @@ function hashOf(key) {
 }
 
 const abs = (key) => site.url + pathOf(key);
-const icon = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="7" fill="#2c2c2c"/><rect x="8" y="8" width="16" height="16" fill="none" stroke="#0d99ff" stroke-width="2"/><g fill="#fff" stroke="#0d99ff" stroke-width="1.6"><rect x="5" y="5" width="6" height="6"/><rect x="21" y="5" width="6" height="6"/><rect x="5" y="21" width="6" height="6"/><rect x="21" y="21" width="6" height="6"/></g></svg>`;
+const icon = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="8" fill="#000"/><circle cx="16" cy="16" r="8" fill="#ff482a"/></svg>`;
 
 const css = await readFile(src("styles.css"), "utf8");
 const client = await readFile(src("client.js"), "utf8");
@@ -70,7 +70,7 @@ ${key ? `<link rel="canonical" href="${abs(key)}">` : ""}
 <meta property="og:description" content="${esc(p.description)}">
 ${key ? `<meta property="og:url" content="${abs(key)}">` : ""}
 <meta name="twitter:card" content="summary">
-<meta name="theme-color" content="#2c2c2c">
+<meta name="theme-color" content="#000000">
 <link rel="icon" href="/icon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -145,7 +145,7 @@ async function buildPreview() {
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(homeTitle)}</title>
-<meta name="claude:search" content="A web directory ranking the ten best UI/UX design agencies for 2027, with a profile page for each agency, pages by discipline such as product design, website design, mobile apps, design systems and branding, buyer guides and a searchable agency list. The look borrows from design tools: headlines sit in a blue selection frame, the ranking is shown as a layers panel and trade-offs appear on yellow sticky notes. It resembles an agency directory or buyer's guide like Clutch or a top-ten listicle.">
+<meta name="claude:search" content="A web directory ranking the ten best UI/UX design agencies for 2027, with a profile page for each agency, pages by discipline such as product design, website design, mobile apps, design systems and branding, buyer guides and a searchable agency list. It is black and white with a flame-red accent: heavy white headlines on black with tilted red stickers, content on white rounded panels and trade-offs on amber notes. It resembles an agency directory or buyer's guide like Clutch or a top-ten listicle.">
 <meta name="description" content="${esc(site.description)}">
 <link rel="icon" href="data:image/svg+xml,${encodeURIComponent(icon)}">
 <link rel="preconnect" href="https://fonts.googleapis.com">

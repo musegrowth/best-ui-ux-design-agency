@@ -36,12 +36,11 @@ export function routes() {
 
 // ---------- shared parts ----------
 
-// The headline, drawn as a selected frame on a design canvas.
+// The page headline, with an optional tilted sticker under it.
 function selected(text, badge, tag = "h1") {
   return `<div class="sel">
   <${tag}>${esc(text)}</${tag}>
-  <i class="hd tl"></i><i class="hd tr"></i><i class="hd bl"></i><i class="hd br"></i>
-  ${badge ? `<span class="dim">${esc(badge)}</span>` : ""}
+  ${badge ? `<p class="sticker">${esc(badge)}</p>` : ""}
 </div>`;
 }
 
@@ -60,13 +59,14 @@ export function header(ctx, current) {
       if (n.route === "disciplines") {
         return `<li class="has-menu"><details><summary data-nav="disciplines"${on}>Disciplines</summary><ul class="menu">${disc}<li><a href="${ctx.href("disciplines")}">All disciplines</a></li></ul></details></li>`;
       }
-      return `<li><a href="${ctx.href(n.route)}" data-nav="${n.route}"${on}>${esc(n.label)}</a></li>`;
+      const cls = n.route === "contact" ? ` class="nav-cta"` : "";
+      return `<li><a${cls} href="${ctx.href(n.route)}" data-nav="${n.route}"${on}>${esc(n.label)}</a></li>`;
     })
     .join("");
   return `<header class="site-head">
   <div class="wrap head-row">
     <a class="brand" href="${ctx.href("home")}" aria-label="${esc(site.name)}, home">
-      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><rect x="4" y="4" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6"/><rect class="b-h" x="1.5" y="1.5" width="5" height="5"/><rect class="b-h" x="17.5" y="1.5" width="5" height="5"/><rect class="b-h" x="1.5" y="17.5" width="5" height="5"/><rect class="b-h" x="17.5" y="17.5" width="5" height="5"/></svg>
+      <span class="mark" aria-hidden="true"></span>
       <span>${esc(site.wordmark)}</span>
     </a>
     <nav class="main-nav scroll" aria-label="Main"><ul>${items}</ul></nav>
@@ -177,7 +177,7 @@ function chip(ctx, a, toEntry = true) {
 function homePage(ctx) {
   const total = agencies.length;
   const layers = agencies
-    .map((a, i) => `<li><a href="#entry-${a.slug}"><span class="lr">${i + 1}</span><svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M3 0v12M9 0v12M0 3h12M0 9h12" stroke="currentColor" fill="none"/></svg><span class="ln">${esc(a.name)}</span><span class="lm">${esc(a.baseShort)}</span></a></li>`)
+    .map((a, i) => `<li><a href="#entry-${a.slug}"><span class="lr">${i + 1}</span>${logoImg(ctx, a, 28)}<span class="ln">${esc(a.name)}</span><span class="lm">${esc(a.baseShort)}</span></a></li>`)
     .join("");
 
   const problemRows = problems
@@ -198,10 +198,11 @@ function homePage(ctx) {
     <div class="hero-copy">
       ${selected(`The ${total} best UI/UX design agencies for ${site.year}`, `Reviewed ${site.reviewed}`)}
       <p class="lede">A short, checked list of the studios worth calling for product UI/UX, websites, mobile apps, design systems and branding. Each one comes with the facts you need to compare them, and the one thing we'd ask about before signing.</p>
-      <p class="method-note">Every fact is checked against the agency's own site and public profiles. Where an agency doesn't publish something, we say so. No agency pays for its place. <a href="${ctx.href("method")}">How we review</a></p>
+      <div class="actions"><a class="btn" href="#list-h">See the ranking</a><a class="btn ghost" href="${ctx.href("method")}">How we review</a></div>
+      <p class="method-note">Every fact is checked against the agency's own site and public profiles. Where an agency doesn't publish something, we say so. No agency pays for its place.</p>
     </div>
     <nav class="layers" aria-label="Jump to an agency">
-      <p class="lhead"><span>Layers</span><span>${total} agencies</span></p>
+      <p class="lhead"><span>The ranking</span><span>${total} agencies</span></p>
       <ol>${layers}</ol>
     </nav>
   </div>

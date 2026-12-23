@@ -57,11 +57,13 @@ Set the real domain in `src/data/site.mjs` first. Canonical links, the sitemap a
 
 ## Design
 
-The page is treated as a design canvas, the tool every agency here works in:
+The palette and style follow excited.agency:
 
-- Headlines sit in a blue selection frame with handles.
-- The ranking appears as a layers panel.
-- Agencies are frames on a grey canvas.
-- Each trade-off is a yellow critique sticky note.
+- Black ground with heavy white headlines, and a tilted flame sticker (`#ff482a`) under each headline.
+- Content sits on white panels with large rounded corners (40px) that rise out of the black.
+- Cards are 24px-radius white surfaces on a light grey surface (`#f4f5f7`).
+- The ranking panel is a dark card (`#18181a`, stroke `#43424e`).
+- "Watch for" notes are amber (`#ffb903`).
+- Buttons are 8px-radius, white on black or black on white, turning flame on hover.
 
-Type is Familjen Grotesk for headings and Instrument Sans for body text. Light and dark themes follow the visitor's system setting.
+Type is Onest (Google Fonts) throughout, a free stand-in for their licensed Prostir Sans. Colours and radii are CSS variables at the top of `src/styles.css`.
